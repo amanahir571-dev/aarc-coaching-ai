@@ -3,107 +3,124 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AARC COACHING AI</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f3f6ff;
- color:#172554;
-}
-header{
- background:#102b60;
- color:white;
- padding:22px 15px;
- text-align:center;
-}
-header h1{margin:0;font-size:27px}
-header p{margin:10px 0 0}
-.hero{
- text-align:center;
- padding:45px 18px;
- background:linear-gradient(135deg,#dbeafe,#eff6ff);
-}
-.hero h2{font-size:29px}
-.hero p{line-height:1.7}
-.btn{
- display:inline-block;
- background:#1455bd;
- color:white;
- padding:13px 22px;
- border-radius:9px;
- text-decoration:none;
- margin:8px;
-}
-section{padding:25px 16px;text-align:center}
-.card{
- background:white;
- padding:20px;
- margin:14px auto;
- max-width:420px;
- border-radius:14px;
- box-shadow:0 3px 12px #0001;
-}
-.card h3{color:#1455bd}
-footer{
- background:#102b60;
- color:white;
- text-align:center;
- padding:22px;
-}
+body{margin:0;font-family:Arial,sans-serif;background:#eef3ff;color:#172554}
+header{background:#102b60;color:white;text-align:center;padding:22px 10px}
+header h1{margin:0;font-size:26px}
+header p{margin:8px 0 0}
+main{max-width:600px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;border-radius:16px;margin:15px 0;box-shadow:0 4px 15px #0001}
+h2{text-align:center;color:#16499b}
+label{display:block;margin:14px 0 6px}
+input,select{width:100%;padding:13px;border:1px solid #bbc9df;border-radius:9px;font-size:16px;background:white}
+button{width:100%;padding:14px;background:#1455bd;color:white;border:0;border-radius:9px;font-size:17px;margin-top:17px}
+button:active{background:#102b60}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.roles button{font-size:14px;padding:12px 4px;margin:0}
+.roles button.active{background:#087c55}
+.note{font-size:13px;color:#58677d;line-height:1.5}
+footer{text-align:center;background:#102b60;color:white;padding:20px}
+.hidden{display:none}
 </style>
 </head>
 <body>
-
 <header>
 <h1>AARC COACHING AI</h1>
 <p>आपकी शिक्षा, आपका भविष्य</p>
 </header>
 
-<div class="hero">
+<main>
+<section class="card" id="login">
 <h2>स्वागत है आपका!</h2>
-<p>Nursery से Class 12 तक पढ़ाई का नया डिजिटल मंच।</p>
-<a class="btn" href="#courses">पढ़ाई शुरू करें</a>
+<p style="text-align:center">अपनी भूमिका चुनें</p>
+<div class="roles">
+<button class="active" onclick="choose('Student',this)">Student</button>
+<button onclick="choose('Teacher',this)">Teacher</button>
+<button onclick="choose('Admin',this)">Admin</button>
 </div>
 
-<section>
-<h2>हमारे संस्थान</h2>
-<div class="card">
-<h3>RISE UP GLOBAL ACADEMY</h3>
-<p>School Education</p>
+<label>पूरा नाम</label>
+<input id="name" placeholder="अपना नाम लिखें">
+
+<div id="studentFields">
+<label>कक्षा चुनें</label>
+<select id="class">
+<option value="">कक्षा चुनें</option>
+<option>Nursery</option><option>LKG</option><option>UKG</option>
+<option>Class 1</option><option>Class 2</option>
+<option>Class 3</option><option>Class 4</option>
+<option>Class 5</option><option>Class 6</option>
+<option>Class 7</option><option>Class 8</option>
+<option>Class 9</option><option>Class 10</option>
+<option>Class 11</option><option>Class 12</option>
+</select>
+<label>बोर्ड चुनें</label>
+<select id="board">
+<option>UP Board</option>
+<option>CBSE</option>
+<option>ICSE</option>
+</select>
 </div>
-<div class="card">
-<h3>AARC COACHING</h3>
-<p>Coaching & AI Learning</p>
-</div>
+
+<button onclick="loginDemo()">आगे बढ़ें</button>
+<p class="note">यह केवल शुरुआती डेमो है। अभी वास्तविक अकाउंट या पासवर्ड सत्यापन उपलब्ध नहीं है।</p>
 </section>
 
-<section id="courses">
-<h2>हमारी सुविधाएँ</h2>
+<section class="card hidden" id="dashboard">
+<h2 id="welcome">आपका डैशबोर्ड</h2>
+<p id="details" style="text-align:center"></p>
 <div class="card">
-<h3>📚 सभी कक्षाएँ</h3>
-<p>Nursery से Class 12 तक।</p>
-</div>
-<div class="card">
-<h3>🎓 सभी बोर्ड</h3>
-<p>UP Board, CBSE और ICSE।</p>
-</div>
-<div class="card">
-<h3>🌐 दो भाषाएँ</h3>
-<p>हिंदी और English में पढ़ाई।</p>
+<h3>📚 पढ़ाई</h3>
+<p>अपनी कक्षा और विषयों की पढ़ाई यहाँ से शुरू करें।</p>
 </div>
 <div class="card">
 <h3>🤖 AI Teacher</h3>
-<p>AI से सवाल-जवाब और पढ़ाई की सुविधा जल्द जोड़ी जाएगी।</p>
+<p>AI शिक्षक की सुविधा जल्द जोड़ी जाएगी।</p>
 </div>
+<div class="card">
+<h3>📝 अभ्यास टेस्ट</h3>
+<p>ऑनलाइन टेस्ट की सुविधा जल्द उपलब्ध होगी।</p>
+</div>
+<button onclick="logout()">लॉग आउट</button>
 </section>
+</main>
 
 <footer>
-<p>© 2026 AARC COACHING AI</p>
 <p>RISE UP GLOBAL ACADEMY</p>
+<p>AARC COACHING AI © 2026</p>
 </footer>
 
+<script>
+let role="Student";
+function choose(r,b){
+role=r;
+document.querySelectorAll(".roles button").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");
+document.getElementById("studentFields").style.display=
+r==="Student"?"block":"none";
+}
+function loginDemo(){
+let n=document.getElementById("name").value.trim();
+if(!n){alert("कृपया अपना नाम लिखें");return}
+let extra="";
+if(role==="Student"){
+let c=document.getElementById("class").value;
+if(!c){alert("कृपया कक्षा चुनें");return}
+extra=" | "+c+" | "+document.getElementById("board").value;
+}
+document.getElementById("welcome").innerText="स्वागत है, "+n;
+document.getElementById("details").innerText=role+extra;
+document.getElementById("login").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+}
+function logout(){
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("login").classList.remove("hidden");
+document.getElementById("name").value="";
+}
+</script>
 </body>
 </html>
