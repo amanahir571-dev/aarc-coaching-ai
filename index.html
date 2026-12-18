@@ -111,7 +111,12 @@ import {
  onAuthStateChanged,
  signOut
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-
+import {
+ getFirestore,
+ doc,
+ setDoc,
+ getDoc
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 const firebaseConfig = {
  apiKey: "AIzaSyDlElavX36oRoSfwgXN3JLiZP_oYUmsQBA",
  authDomain: "aarc-coaching-ai.firebaseapp.com",
@@ -124,7 +129,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-
+const db = getFirestore(app);
 let isRegister = true;
 
 const $ = id => document.getElementById(id);
@@ -192,12 +197,33 @@ $("submitBtn").addEventListener("click", async () => {
    const result = await createUserWithEmailAndPassword(
     auth, email, password
    );
+await updateProfile(result.user, {
+ displayName: name
+});
+await setDoc(doc(db, "users", result.user.uid), {
+ name: name,
+ class: $("class").value,
+ board: $("board").value
+});
 
-   await updateProfile(result.user, {
-    displayName: name
-   });
+const profile = {
+ name: name,
+ class: $("class").value,
+ board: $("board").value
+};
 
-   showMessage("अकाउंट बन गया! स्वागत है।");
+$("authCard").classList.add("hidden");
+$("dashboard").classList.remove("hidden");
+
+$("welcome").textContent = "स्वागत है, " + profile.name;
+
+$("details").textContent =
+ "कक्षा: " + profile.class +
+ " | बोर्ड: " + profile.board +
+ " | ईमेल: " + result.user.email;
+
+showMessage("अकाउंट बन गया! आपकी प्रोफाइल सेव हो गई।");
+
   } else {
    await signInWithEmailAndPassword(auth, email, password);
    showMessage("Login सफल हुआ!");
@@ -209,18 +235,43 @@ $("submitBtn").addEventListener("click", async () => {
  }
 });
 
-onAuthStateChanged(auth, user => {
+
+onAuthStateChanged(auth, async user => {
  if (user) {
   $("authCard").classList.add("hidden");
   $("dashboard").classList.remove("hidden");
-  $("welcome").textContent =
-   "स्वागत है, " + (user.displayName || "Student");
-  $("details").textContent = "Student | " + user.email;
+
+  try {
+   const profileRef = doc(db, "users", user.uid);
+   const profileSnap = await getDoc(profileRef);
+
+   if (profileSnap.exists()) {
+    const profile = profileSnap.data();
+
+    $("welcome").textContent =
+     "स्वागत है, " + (profile.name || user.displayName || "Student");
+
+    $("details").textContent =
+     "कक्षा: " + profile.class +
+     " | बोर्ड: " + profile.board +
+     " | ईमेल: " + user.email;
+   } else {
+    $("welcome").textContent =
+     "स्वागत है, " + (user.displayName || "Student");
+
+    $("details").textContent =
+     "ईमेल: " + user.email + " | प्रोफाइल पूरी करनी बाकी है।";
+   }
+  } catch (error) {
+   showMessage(friendlyError(error));
+  }
+
  } else {
   $("dashboard").classList.add("hidden");
   $("authCard").classList.remove("hidden");
  }
 });
+
 
 $("logoutBtn").addEventListener("click", async () => {
  try {
